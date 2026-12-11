@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:ital,opsz@0,9..40;1,9..40&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="images/area.png" sizes="any">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <span class="logo">Area</span>
+        <nav>
+            <a href="#benefits">Benefits</a>
+            <a href="#specs">Specifications</a>
+            <a href="#how-to">How-to</a>
+            <a href="#contact">Contact Us</a>
+            <button type="button" class="btn learn-btn" id="learn-btn-mobile" data-action="open-modal"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
+        </nav>
+        <button type="button" class="btn learn-btn" id="learn-btn-desktop" data-action="open-modal"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
+        <button data-action="open-menu" class="burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+    <div class="menu-overlay"></div>
+    <section class="hero">
+        <h1 id="hero-heading">Browse everything.</h1>
+        <div class="hero-div">
+            <div id="hero-bg"></div>
+            <img src="images/Hero image.png" alt="IPad with an infographic about efficiency improvements across all 33 regions." class="hero-image" id="hero-image-desktop">
+            <img src="images/Hero image phone.png" alt="IPhone with an infographic about efficiency improvements across all 33 regions." class ="hero-image" id="hero-image-mobile">
+        </div>
+        <p>Trusted by:</p>
+        <div class="logos">
+            <img src="images/Logo1.png" alt="Placeholder logo 1">
+            <img src="images/Logo2.png" alt="Placeholder logo 2">
+            <img src="images/Logo3.png" alt="Placeholder logo 3">
+            <img src="images/Logo4.png" alt="Placeholder logo 4">
+            <img src="images/Logo5.png" alt="Placeholder logo 5">
+            <img src="images/Logo6.png" alt="Placeholder logo 6">
+        </div>
+    </section>
+    <hr>
+    <section class="benefits" id="benefits">
+        <p class="section-name">Benefits</p>
+        <h1>We've cracked the code.</h1>
+        <p>Area provides real insights, without the data overload.</p>
+        <div data-slider class="benefits-slider">
+            <button data-slider-btn="prev" type="button" class="btn" aria-label="Previous slide"><img src="images/button-left.png" alt=""><img src="images/button-left-hover.png" alt="" id="slider-left-hover"></button>
+            <div class="slider-viewport">
+                <div data-slider-track class="slider-content">
+                    <div data-slide class="slider-block">
+                        <img src="images/benefits1.png" alt="A cable logo">
+                        <h2>Amplify Insights</h2>
+                        <p>Unlock data-driven decisions with comprehensive analytics, revealing key opportunities for strategic regional growth.</p>
+                    </div>
+                    <div data-slide class="slider-block">
+                        <img src="images/benefits2.png" alt="A planet logo">
+                        <h2>Control Your Global Presence</h2>
+                        <p>Manage and track satellite offices, ensuring consistent performance and streamlined operations everywhere.</p>
+                    </div>
+                    <div data-slide class="slider-block">
+                        <img src="images/benefits3.png" alt="A person speaking logo">
+                        <h2>Remove Language Barriers</h2>
+                        <p>Adapt to diverse markets with built-in localization for clear communication and enhanced user experience.</p>
+                    </div>
+                    <div data-slide class="slider-block">
+                        <img src="images/benefits4.png" alt="A chart logo">
+                        <h2>Visualize Growth</h2>
+                        <p>Generate precise, visually compelling reports that illustrate your growth trajectories across all regions.</p>
+                    </div>
+                </div>
+            </div>
+            <button data-slider-btn="next" type="button" class="btn" id="slider-right" aria-label="Next slide"><img src="images/button-right.png" alt=""><img src="images/button-right-hover.png" alt="" id="slider-right-hover"></button>
+        </div>
+        <img src="images/benefits filler.png" alt="A landscape with mountains and a river running between them">
+        <div class="big-picture">
+            <div class="big-picture-left">
+                <h1>See the Big Picture</h1>
+                <p>Area turns your data into clear, vibrant visuals that show you exactly what's happening in each region.</p>
+                <div class="accordeon-wrap">
+                    <div class="accordeon">
+                        <div data-accordeon class="accordeon-block">
+                            <span>01</span>
+                            <p>Spot Trends in Seconds</p>
+                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
+                            <div class="accordeon-content">
+                                <div><p>No more digging through numbers. Area highlights what changed and where, so you see the pattern right away.</p></div>
+                            </div>
+                        </div>
+                        <div data-accordeon class="accordeon-block">
+                            <span>02</span>
+                            <p>Get Everyone on the Same Page</p>
+                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
+                            <div class="accordeon-content">
+                                <div><p>Share easy-to-understand reports with your team and keep every region working from the same data.</p></div>
+                            </div>
+                        </div>
+                        <div data-accordeon class="accordeon-block">
+                            <span>03</span>
+                            <p>Make Presentations Pop</p>
+                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
+                            <div class="accordeon-content">
+                                <div><p>Interactive maps and dashboards keep your audience engaged from the first slide to the last.</p></div>
+                            </div>
+                        </div>
+                        <div data-accordeon class="accordeon-block">
+                            <span>04</span>
+                            <p>Your Global Snapshot</p>
+                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
+                            <div class="accordeon-content">
+                                <div><p>Get a quick, clear overview of your entire operation in a single view.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn discover-btn"><span>Discover More</span></button>
+                </div>
+            </div>
+            <img src="images/accordeon image.png" alt="An image of 4 white cylinders of varying height on a beige background">
+        </div>
+    </section>
+    <hr class="bold-hr">
+    <section class="specs" id="specs">
+        <div class="specs-header">
+            <p class="section-name">Specs</p>
+            <h1>Why Choose Area?</h1>
+            <p>You need a solution that keeps up. That’s why we developed Area. A developer-friendly approach to streamline your business.</p>
+            <button type="button" class="btn discover-btn"><span>Discover More</span></button>
+        </div>
+        <div class="comp-table">
+            <h2>Area</h2>
+            <h2>WebSurge</h2>
+            <h2>HyperView</h2>
+            <div class="table-block">
+                <img src="images/checkmark.png" alt="">
+                <span>Ultra-fast browsing</span>
+            </div>
+            <div class="table-block">
+                <img src="images/checkmark.png" alt="">
+                <span>Fast browsing</span>
+            </div>
+            <div class="table-block">
+                <img src="images/cross.png" alt="">
+                <span>Moderate speeds</span>
+            </div>
+            <div class="table-block">
+                <img src="images/checkmark.png" alt="">
+                <span>Advanced AI insights</span>
+            </div>
+            <div class="table-block">
+                <img src="images/checkmark.png" alt="">
+                <span>Basic AI recommendations</span>
+            </div>
+            <div class="table-block">
+                <img src="images/cross.png" alt="">
+                <span>No AI assistance</span>
+            </div>
+            <div class="table-block">
+                <img src="images/checkmark.png" alt="">
+                <span>Seamless integration</span>
+            </div>
+            <div class="table-block">
+                <img src="images/checkmark.png" alt="">
+                <span>Restricts customization</span>
+            </div>
+            <div class="table-block">
+                <img src="images/cross.png" alt="">
+                <span>Steep learning curve</span>
+            </div>
+            <div class="table-block">
+                <img src="images/checkmark.png" alt="">
+                <span>Full UTF-8 support</span>
+            </div>
+            <div class="table-block">
+                <img src="images/cross.png" alt="">
+                <span>Potential display errors</span>
+            </div>
+            <div class="table-block">
+                <img src="images/cross.png" alt="">
+                <span>Partial UTF-8 support</span>
+            </div>
+        </div>
+        <div class="reviews">
+            <div class="tabs">
+                <div id="tabs-bg"></div>
+                <div class="tabs-text">
+                    <span data-tab="efficiency">Efficiency</span>
+                    <span data-tab="communication">Communication</span>
+                    <span data-tab="low-cost">Low cost</span>
+                </div>
+            </div>
+            <div class="tabs-content">
+                <div data-tab-content="efficiency" class="tabs-block current">
+                    <img src="images/reviews1.jpg">
+                    <div class="review-text">
+                        <h1>“I was skeptical, but Area has completely transformed the way I manage my business. The data visualizations are so clear and intuitive, and the platform is so easy to use. I can't imagine running my company without it.”</h1>
+                        <p>John Smith</p>
+                        <p class="section-name">Head of Data</p>
+                    </div>
+                </div>
+                <div data-tab-content="communication" class="tabs-block">
+                    <img src="images/reviews2.jpeg">
+                    <div class="review-text">
+                        <h1>“I was skeptical, but Area has completely transformed the way I manage my business. The data visualizations are so clear and intuitive, and the platform is so easy to use. I can't imagine running my company without it.”</h1>
+                        <p>Jane Smith</p>
+                        <p class="section-name">Head of HR</p>
+                    </div>
+                </div>
+                <div data-tab-content="low-cost" class="tabs-block">
+                    <img src="images/reviews3.jpg">
+                    <div class="review-text">
+                        <h1>“I was skeptical, but Area has completely transformed the way I manage my business. The data visualizations are so clear and intuitive, and the platform is so easy to use. I can't imagine running my company without it.”</h1>
+                        <p>Danny Cork</p>
+                        <p class="section-name">Head of SMM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="how-to" id="how-to">
+        <hr>
+        <div class="how-to-header">
+            <h1>Map Your Success</h1>
+            <button type="button" class="btn discover-btn"><span>Discover More</span></button>
+        </div>
+        <div class="steps">
+            <div class="steps-block">
+                <h1>01</h1>
+                <h2>Get Started</h2>
+                <p>With our intuitive setup, you’re up and running in minutes.</p>
+            </div>
+            <div class="steps-block">
+                <h1>02</h1>
+                <h2>Customize and Configure</h2>
+                <p>Adapt Area to your specific requirements and preferences.</p>
+            </div>
+            <div class="steps-block">
+                <h1>03</h1>
+                <h2>Grow Your Buisness</h2>
+                <p>Make informed decisions to exceed your goals.</p>
+            </div>
+        </div>
+        <img src="images/how-to-filler.png" alt="A scenery of mountains with a long road running through them. A seacoast is visible in the far back.">
+    </section>
+    <hr>
+    <section class="contact" id="contact">
+        <h1>Connect with us</h1>
+        <p>Schedule a quick call to learn how Area can turn your regional data into a powerful advantage.</p>
+        <button type="button" class="btn learn-btn" data-action="open-modal"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
+    </section>
+    <hr>
+    <footer>
+        <div class="navigation">
+            <a href="#benefits">Benefits</a>
+            <a href="#specs">Specifications</a>
+            <a href="#how-to">How-to</a>
+        </div>
+        <div class="copyright">
+            <img src="images/area.png" alt="">
+            <p class="section-name">© Area. 2026</p>
+            <p class="section-name">All Rights Reserved</p>
+        </div>
+    </footer>
+    <div class="cookie-banner" role="region" aria-label="Cookie notice" hidden>
+        <div class="cookie-text">
+            <h2>This website uses cookies.</h2>
+            <p>We save only the necessary data.</p>
+        </div>
+        <div class="cookie-actions">
+            <button type="button" class="btn cookie-btn cookie-decline" data-cookie="declined"><span>Decline</span></button>
+            <button type="button" class="btn cookie-btn cookie-accept" data-cookie="accepted"><span>Accept</span></button>
+        </div>
+    </div>
+    <dialog id="contact-dialog" class="contact-modal">
+    <div class="modal-window">
+        <h2>Contact us</h2>
+        <button type="button" class="btn modal-close" data-action="close-modal" aria-label="Close modal">
+            <span>×</span>
+        </button>
+    
+        <div class="form-message" role="alert" aria-live="polite" hidden></div>
+
+        <form class="modal-form" novalidate>
+            <input type="text" name="name" placeholder="Your Name" required autocomplete="name">
+            <input type="email" name="email" placeholder="Email Address" required autocomplete="email">
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            
+            <label class="checkbox-label">
+                <input type="checkbox" name="consent" required>
+                <span>I agree to the processing of personal data</span>
+            </label>
+
+            <button type="submit" class="btn learn-btn"><span>Submit</span></button>
+        </form>
+    </div>
+</dialog>
+</body>
+</html>
