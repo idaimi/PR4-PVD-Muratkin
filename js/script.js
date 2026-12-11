@@ -188,7 +188,7 @@ accordeonBlocks.forEach((block, i) => {
         if (e.target.closest('.accordeon-content')) return;
 
         const willOpen = !block.classList.contains('open');
-        setAccordeon(block, willOpen);
+        accordeonBlocks.forEach((b) => setAccordeon(b, b === block ? willOpen : false));
     });
 });
 
