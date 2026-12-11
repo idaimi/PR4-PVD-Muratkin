@@ -14,23 +14,23 @@
 <body>
     <header>
         <span class="logo">Area</span>
-        <nav>
+        <nav id="main-nav" aria-label="Main">
             <a href="#benefits">Benefits</a>
             <a href="#specs">Specifications</a>
             <a href="#how-to">How-to</a>
             <a href="#contact">Contact Us</a>
-            <button type="button" class="btn learn-btn" id="learn-btn-mobile" data-action="open-modal"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
+            <button type="button" class="btn learn-btn" id="learn-btn-mobile" data-action="open-modal" aria-haspopup="dialog"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
         </nav>
-        <button type="button" class="btn learn-btn" id="learn-btn-desktop" data-action="open-modal"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
-        <button data-action="open-menu" class="burger" aria-label="Menu" aria-expanded="false">
+        <button type="button" class="btn learn-btn" id="learn-btn-desktop" data-action="open-modal" aria-haspopup="dialog"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
+        <button data-action="open-menu" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
             <span></span><span></span><span></span>
         </button>
     </header>
-    <div class="menu-overlay"></div>
-    <section class="hero">
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <section class="hero" aria-labelledby="hero-heading">
         <h1 id="hero-heading">Browse everything.</h1>
         <div class="hero-div">
-            <div id="hero-bg"></div>
+            <div id="hero-bg" aria-hidden="true"></div>
             <img src="images/Hero image.png" alt="IPad with an infographic about efficiency improvements across all 33 regions." class="hero-image" id="hero-image-desktop">
             <img src="images/Hero image phone.png" alt="IPhone with an infographic about efficiency improvements across all 33 regions." class ="hero-image" id="hero-image-mobile">
         </div>
@@ -45,37 +45,37 @@
         </div>
     </section>
     <hr>
-    <section class="benefits" id="benefits">
+    <section class="benefits" id="benefits" aria-labelledby="benefits-heading">
         <p class="section-name">Benefits</p>
-        <h1>We've cracked the code.</h1>
+        <h1 id="benefits-heading">We've cracked the code.</h1>
         <p>Area provides real insights, without the data overload.</p>
-        <div data-slider class="benefits-slider">
-            <button data-slider-btn="prev" type="button" class="btn" aria-label="Previous slide"><img src="images/button-left.png" alt=""><img src="images/button-left-hover.png" alt="" id="slider-left-hover"></button>
+        <div data-slider class="benefits-slider" role="region" aria-roledescription="carousel" aria-label="Benefits">
+            <button data-slider-btn="prev" aria-controls="benefits-track" type="button" class="btn" aria-label="Previous slide"><img src="images/button-left.png" alt=""><img src="images/button-left-hover.png" alt="" id="slider-left-hover"></button>
             <div class="slider-viewport">
-                <div data-slider-track class="slider-content">
-                    <div data-slide class="slider-block">
+                <div data-slider-track class="slider-content" id="benefits-track">
+                    <div data-slide class="slider-block" role="group" aria-roledescription="slide">
                         <img src="images/benefits1.png" alt="A cable logo">
                         <h2>Amplify Insights</h2>
                         <p>Unlock data-driven decisions with comprehensive analytics, revealing key opportunities for strategic regional growth.</p>
                     </div>
-                    <div data-slide class="slider-block">
+                    <div data-slide class="slider-block" role="group" aria-roledescription="slide">
                         <img src="images/benefits2.png" alt="A planet logo">
                         <h2>Control Your Global Presence</h2>
                         <p>Manage and track satellite offices, ensuring consistent performance and streamlined operations everywhere.</p>
                     </div>
-                    <div data-slide class="slider-block">
+                    <div data-slide class="slider-block" role="group" aria-roledescription="slide">
                         <img src="images/benefits3.png" alt="A person speaking logo">
                         <h2>Remove Language Barriers</h2>
                         <p>Adapt to diverse markets with built-in localization for clear communication and enhanced user experience.</p>
                     </div>
-                    <div data-slide class="slider-block">
+                    <div data-slide class="slider-block" role="group" aria-roledescription="slide">
                         <img src="images/benefits4.png" alt="A chart logo">
                         <h2>Visualize Growth</h2>
                         <p>Generate precise, visually compelling reports that illustrate your growth trajectories across all regions.</p>
                     </div>
                 </div>
             </div>
-            <button data-slider-btn="next" type="button" class="btn" id="slider-right" aria-label="Next slide"><img src="images/button-right.png" alt=""><img src="images/button-right-hover.png" alt="" id="slider-right-hover"></button>
+            <button data-slider-btn="next" aria-controls="benefits-track" type="button" class="btn" id="slider-right" aria-label="Next slide"><img src="images/button-right.png" alt=""><img src="images/button-right-hover.png" alt="" id="slider-right-hover"></button>
         </div>
         <img src="images/benefits filler.png" alt="A landscape with mountains and a river running between them">
         <div class="big-picture">
@@ -85,34 +85,34 @@
                 <div class="accordeon-wrap">
                     <div class="accordeon">
                         <div data-accordeon class="accordeon-block">
-                            <span>01</span>
-                            <p>Spot Trends in Seconds</p>
-                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
-                            <div class="accordeon-content">
+                            <span aria-hidden="true">01</span>
+                            <p id="accordeon-title-1">Spot Trends in Seconds</p>
+                            <button type="button" class="btn" aria-labelledby="accordeon-title-1"><span aria-hidden="true">+</span></button>
+                            <div class="accordeon-content" role="region" aria-labelledby="accordeon-title-1">
                                 <div><p>No more digging through numbers. Area highlights what changed and where, so you see the pattern right away.</p></div>
                             </div>
                         </div>
                         <div data-accordeon class="accordeon-block">
-                            <span>02</span>
-                            <p>Get Everyone on the Same Page</p>
-                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
-                            <div class="accordeon-content">
+                            <span aria-hidden="true">02</span>
+                            <p id="accordeon-title-2">Get Everyone on the Same Page</p>
+                            <button type="button" class="btn" aria-labelledby="accordeon-title-2"><span aria-hidden="true">+</span></button>
+                            <div class="accordeon-content" role="region" aria-labelledby="accordeon-title-2">
                                 <div><p>Share easy-to-understand reports with your team and keep every region working from the same data.</p></div>
                             </div>
                         </div>
                         <div data-accordeon class="accordeon-block">
-                            <span>03</span>
-                            <p>Make Presentations Pop</p>
-                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
-                            <div class="accordeon-content">
+                            <span aria-hidden="true">03</span>
+                            <p id="accordeon-title-3">Make Presentations Pop</p>
+                            <button type="button" class="btn" aria-labelledby="accordeon-title-3"><span aria-hidden="true">+</span></button>
+                            <div class="accordeon-content" role="region" aria-labelledby="accordeon-title-3">
                                 <div><p>Interactive maps and dashboards keep your audience engaged from the first slide to the last.</p></div>
                             </div>
                         </div>
                         <div data-accordeon class="accordeon-block">
-                            <span>04</span>
-                            <p>Your Global Snapshot</p>
-                            <button type="button" class="btn" aria-label="Toggle"><span>+</span></button>
-                            <div class="accordeon-content">
+                            <span aria-hidden="true">04</span>
+                            <p id="accordeon-title-4">Your Global Snapshot</p>
+                            <button type="button" class="btn" aria-labelledby="accordeon-title-4"><span aria-hidden="true">+</span></button>
+                            <div class="accordeon-content" role="region" aria-labelledby="accordeon-title-4">
                                 <div><p>Get a quick, clear overview of your entire operation in a single view.</p></div>
                             </div>
                         </div>
@@ -124,10 +124,10 @@
         </div>
     </section>
     <hr class="bold-hr">
-    <section class="specs" id="specs">
+    <section class="specs" id="specs" aria-labelledby="specs-heading">
         <div class="specs-header">
             <p class="section-name">Specs</p>
-            <h1>Why Choose Area?</h1>
+            <h1 id="specs-heading">Why Choose Area?</h1>
             <p>You need a solution that keeps up. That’s why we developed Area. A developer-friendly approach to streamline your business.</p>
             <button type="button" class="btn discover-btn"><span>Discover More</span></button>
         </div>
@@ -136,82 +136,82 @@
             <h2>WebSurge</h2>
             <h2>HyperView</h2>
             <div class="table-block">
-                <img src="images/checkmark.png" alt="">
+                <img src="images/checkmark.png" alt="Pro">
                 <span>Ultra-fast browsing</span>
             </div>
             <div class="table-block">
-                <img src="images/checkmark.png" alt="">
+                <img src="images/checkmark.png" alt="Pro">
                 <span>Fast browsing</span>
             </div>
             <div class="table-block">
-                <img src="images/cross.png" alt="">
+                <img src="images/cross.png" alt="Con">
                 <span>Moderate speeds</span>
             </div>
             <div class="table-block">
-                <img src="images/checkmark.png" alt="">
+                <img src="images/checkmark.png" alt="Pro">
                 <span>Advanced AI insights</span>
             </div>
             <div class="table-block">
-                <img src="images/checkmark.png" alt="">
+                <img src="images/checkmark.png" alt="Pro">
                 <span>Basic AI recommendations</span>
             </div>
             <div class="table-block">
-                <img src="images/cross.png" alt="">
+                <img src="images/cross.png" alt="Con">
                 <span>No AI assistance</span>
             </div>
             <div class="table-block">
-                <img src="images/checkmark.png" alt="">
+                <img src="images/checkmark.png" alt="Pro">
                 <span>Seamless integration</span>
             </div>
             <div class="table-block">
-                <img src="images/checkmark.png" alt="">
+                <img src="images/checkmark.png" alt="Pro">
                 <span>Restricts customization</span>
             </div>
             <div class="table-block">
-                <img src="images/cross.png" alt="">
+                <img src="images/cross.png" alt="Con">
                 <span>Steep learning curve</span>
             </div>
             <div class="table-block">
-                <img src="images/checkmark.png" alt="">
+                <img src="images/checkmark.png" alt="Pro">
                 <span>Full UTF-8 support</span>
             </div>
             <div class="table-block">
-                <img src="images/cross.png" alt="">
+                <img src="images/cross.png" alt="Con">
                 <span>Potential display errors</span>
             </div>
             <div class="table-block">
-                <img src="images/cross.png" alt="">
+                <img src="images/cross.png" alt="Con">
                 <span>Partial UTF-8 support</span>
             </div>
         </div>
         <div class="reviews">
             <div class="tabs">
-                <div id="tabs-bg"></div>
-                <div class="tabs-text">
-                    <span data-tab="efficiency">Efficiency</span>
-                    <span data-tab="communication">Communication</span>
-                    <span data-tab="low-cost">Low cost</span>
+                <div id="tabs-bg" aria-hidden="true"></div>
+                <div class="tabs-text" role="tablist" aria-label="Review categories">
+                    <span data-tab="efficiency" role="tab" id="tab-efficiency" aria-controls="panel-efficiency" aria-selected="true" tabindex="0">Efficiency</span>
+                    <span data-tab="communication" role="tab" id="tab-communication" aria-controls="panel-communication" aria-selected="false" tabindex="-1">Communication</span>
+                    <span data-tab="low-cost" role="tab" id="tab-low-cost" aria-controls="panel-low-cost" aria-selected="false" tabindex="-1">Low cost</span>
                 </div>
             </div>
             <div class="tabs-content">
-                <div data-tab-content="efficiency" class="tabs-block current">
-                    <img src="images/reviews1.jpg">
+                <div data-tab-content="efficiency" class="tabs-block current" role="tabpanel" id="panel-efficiency" aria-labelledby="tab-efficiency" tabindex="0">
+                    <img src="images/reviews1.jpg" alt="Portrait of John Smith">
                     <div class="review-text">
                         <h1>“I was skeptical, but Area has completely transformed the way I manage my business. The data visualizations are so clear and intuitive, and the platform is so easy to use. I can't imagine running my company without it.”</h1>
                         <p>John Smith</p>
                         <p class="section-name">Head of Data</p>
                     </div>
                 </div>
-                <div data-tab-content="communication" class="tabs-block">
-                    <img src="images/reviews2.jpeg">
+                <div data-tab-content="communication" class="tabs-block" role="tabpanel" id="panel-communication" aria-labelledby="tab-communication" tabindex="0">
+                    <img src="images/reviews2.jpeg" alt="Portrait of Jane Smith">
                     <div class="review-text">
                         <h1>“I was skeptical, but Area has completely transformed the way I manage my business. The data visualizations are so clear and intuitive, and the platform is so easy to use. I can't imagine running my company without it.”</h1>
                         <p>Jane Smith</p>
                         <p class="section-name">Head of HR</p>
                     </div>
                 </div>
-                <div data-tab-content="low-cost" class="tabs-block">
-                    <img src="images/reviews3.jpg">
+                <div data-tab-content="low-cost" class="tabs-block" role="tabpanel" id="panel-low-cost" aria-labelledby="tab-low-cost" tabindex="0">
+                    <img src="images/reviews3.jpg" alt="Portrait of Danny Cork">
                     <div class="review-text">
                         <h1>“I was skeptical, but Area has completely transformed the way I manage my business. The data visualizations are so clear and intuitive, and the platform is so easy to use. I can't imagine running my company without it.”</h1>
                         <p>Danny Cork</p>
@@ -221,10 +221,10 @@
             </div>
         </div>
     </section>
-    <section class="how-to" id="how-to">
+    <section class="how-to" id="how-to" aria-labelledby="how-to-heading">
         <hr>
         <div class="how-to-header">
-            <h1>Map Your Success</h1>
+            <h1 id="how-to-heading">Map Your Success</h1>
             <button type="button" class="btn discover-btn"><span>Discover More</span></button>
         </div>
         <div class="steps">
@@ -247,14 +247,14 @@
         <img src="images/how-to-filler.png" alt="A scenery of mountains with a long road running through them. A seacoast is visible in the far back.">
     </section>
     <hr>
-    <section class="contact" id="contact">
-        <h1>Connect with us</h1>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+        <h1 id="contact-heading">Connect with us</h1>
         <p>Schedule a quick call to learn how Area can turn your regional data into a powerful advantage.</p>
-        <button type="button" class="btn learn-btn" data-action="open-modal"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
+        <button type="button" class="btn learn-btn" data-action="open-modal" aria-haspopup="dialog"><span>Learn More</span><img class="learn-more-arrow" src="images/Learn More Arrow.png" alt=""></button>
     </section>
     <hr>
     <footer>
-        <div class="navigation">
+        <div class="navigation" role="navigation" aria-label="Footer">
             <a href="#benefits">Benefits</a>
             <a href="#specs">Specifications</a>
             <a href="#how-to">How-to</a>
@@ -275,19 +275,19 @@
             <button type="button" class="btn cookie-btn cookie-accept" data-cookie="accepted"><span>Accept</span></button>
         </div>
     </div>
-    <dialog id="contact-dialog" class="contact-modal">
+    <dialog id="contact-dialog" class="contact-modal" aria-labelledby="contact-title">
     <div class="modal-window">
-        <h2>Contact us</h2>
+        <h2 id="contact-title">Contact us</h2>
         <button type="button" class="btn modal-close" data-action="close-modal" aria-label="Close modal">
-            <span>×</span>
+            <span aria-hidden="true">×</span>
         </button>
     
-        <div class="form-message" role="alert" aria-live="polite" hidden></div>
+        <div class="form-message" role="alert" hidden></div>
 
         <form class="modal-form" novalidate>
-            <input type="text" name="name" placeholder="Your Name" required autocomplete="name">
-            <input type="email" name="email" placeholder="Email Address" required autocomplete="email">
-            <textarea name="message" placeholder="Your Message" required></textarea>
+            <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required autocomplete="name">
+            <input type="email" name="email" placeholder="Email Address" aria-label="Email address" required autocomplete="email">
+            <textarea name="message" placeholder="Your Message" aria-label="Your message" required></textarea>
             
             <label class="checkbox-label">
                 <input type="checkbox" name="consent" required>
