@@ -174,6 +174,7 @@ const accordeonBlocks = document.querySelectorAll('[data-accordeon]');
 function setAccordeon(block, open) {
     block.classList.toggle('open', open);
     block.querySelector('.btn').setAttribute('aria-expanded', String(open));
+    block.querySelector('.accordeon-content').inert = !open;
 }
 
 accordeonBlocks.forEach((block, i) => {
@@ -182,7 +183,7 @@ accordeonBlocks.forEach((block, i) => {
 
     content.id = `accordeon-content-${i}`;
     btn.setAttribute('aria-controls', content.id);
-    btn.setAttribute('aria-expanded', 'false');
+    setAccordeon(block, false);
 
     block.addEventListener('click', (e) => {
         if (e.target.closest('.accordeon-content')) return;
@@ -246,8 +247,6 @@ function setTab(name, animate = true) {
 }
 
 tabButtons.forEach((tab) => {
-    tab.setAttribute('role', 'tab');
-
     tab.addEventListener('click', () => setTab(tab.dataset.tab));
 
     tab.addEventListener('keydown', (e) => {
@@ -265,7 +264,6 @@ tabButtons.forEach((tab) => {
         }
     });
 });
-tabButtons[0]?.parentElement.setAttribute('role', 'tablist');
 
 const initialPanel = document.querySelector('[data-tab-content].current') || tabPanels[0];
 setTab(initialPanel.dataset.tabContent, false);
@@ -335,6 +333,7 @@ function resetFormState() {
     modalForm.reset();
 
     modalForm.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+    modalForm.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
 
     if (formMessage) {
         formMessage.hidden = true;
@@ -388,6 +387,7 @@ function showMessage(text, type) {
 
 function clearErrors() {
     modalForm.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+    modalForm.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
     if (formMessage) formMessage.hidden = true;
 }
 
@@ -411,25 +411,31 @@ modalForm.addEventListener('submit', (e) => {
     if (!name) {
         errors.push('Name is required');
         modalForm.elements.name.classList.add('invalid');
+        modalForm.elements.name.setAttribute('aria-invalid', 'true');
     }
     if (!email) {
         errors.push('Email is required');
         modalForm.elements.email.classList.add('invalid');
+        modalForm.elements.email.setAttribute('aria-invalid', 'true');
     } else if (!validateEmail(email)) {
         errors.push('Invalid email format');
         modalForm.elements.email.classList.add('invalid');
+        modalForm.elements.email.setAttribute('aria-invalid', 'true');
     }
     if (!message) {
         errors.push('Message is required');
         modalForm.elements.message.classList.add('invalid');
+        modalForm.elements.message.setAttribute('aria-invalid', 'true');
     }
     if (!hasConsent) {
         errors.push('You must agree to data processing');
         consentCheckbox.closest('.checkbox-label')?.classList.add('invalid');
+        consentCheckbox.setAttribute('aria-invalid', 'true');
     }
 
     if (errors.length > 0) {
         showMessage(errors.join('; '), 'error');
+        modalForm.querySelector('[aria-invalid="true"]')?.focus();
         return;
     }
 
