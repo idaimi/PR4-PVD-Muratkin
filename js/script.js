@@ -236,6 +236,40 @@ document.fonts.ready.then(refreshTabsBg);
 window.addEventListener('load', refreshTabsBg);
 window.addEventListener('resize', refreshTabsBg);
 
+// --- Футер: выезжающие ссылки --- //
+const footerNav = document.querySelector('.navigation');
+const footerMore = footerNav.querySelector('.footer-more');
+const footerLinks = footerNav.querySelector('.navigation-links');
+
+function setFooterLinks(open) {
+    footerNav.classList.toggle('open', open);
+    footerMore.setAttribute('aria-expanded', String(open));
+    footerLinks.inert = !open;
+    footerLinks.style.width = open ? `${footerLinks.scrollWidth}px` : '0px';
+}
+
+footerMore.addEventListener('click', () => {
+    setFooterLinks(!footerNav.classList.contains('open'));
+});
+
+function refreshFooterLinks() {
+    if (!footerNav.classList.contains('open')) return;
+
+    footerLinks.style.transition = 'none';
+    footerLinks.style.width = `${footerLinks.scrollWidth}px`;
+    footerLinks.offsetWidth;
+    footerLinks.style.transition = '';
+}
+
+footerLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setFooterLinks(false);
+});
+
+document.fonts.ready.then(refreshFooterLinks);
+window.addEventListener('resize', refreshFooterLinks);
+
+setFooterLinks(false);
+
 // --- Куки-модалка --- //
 const cookieBanner = document.querySelector('.cookie-banner');
 
