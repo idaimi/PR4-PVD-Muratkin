@@ -1,26 +1,3 @@
-// (function () {
-//     const components = [
-//         { selector: '[data-action="open-menu"]', label: 'Бургер-меню' },
-//         { selector: '[data-slider]', label: 'Слайдер' },
-//         { selector: '[data-slider-btn]', label: 'Кнопки слайдера' },
-//         { selector: '[data-slider-track]', label: 'Трек слайдера' },
-//         { selector: '[data-slide]', label: 'Слайды' },
-//         { selector: '[data-accordeon]', label: 'Аккордеон' },
-//         { selector: '[data-tab]', label: 'Кнопки табов' },
-//         { selector: '[data-tab-content]', label: 'Контент табов' }
-//     ];
-
-//     let report = 'Диагностика компонентов:\n';
-
-//     components.forEach(({ selector, label }) => {
-//         const count = document.querySelectorAll(selector).length;
-//         const status = count > 0 ? 'Есть' : 'Нет';
-//         report += `${status} ${label}: ${count}\n`;
-//     });
-
-//     console.log(report);
-// })();
-
 // --- Блокировка скролла --- //
 function setScrollLock(lock) {
     const isLocked = lock || nav.classList.contains('open');
@@ -261,21 +238,6 @@ window.addEventListener('resize', refreshTabsBg);
 
 // --- Куки-модалка --- //
 const cookieBanner = document.querySelector('.cookie-banner');
-// const COOKIE_KEY = 'cookie-consent';
-
-// function getConsent() {
-//     try {
-//         return localStorage.getItem(COOKIE_KEY);
-//     } catch {
-//         return null;
-//     }
-// }
-
-// function saveConsent(value) {
-//     try {
-//         localStorage.setItem(COOKIE_KEY, value);
-//     } catch {}
-// }
 
 function showCookieBanner() {
     cookieBanner.hidden = false;
@@ -294,14 +256,9 @@ cookieBanner.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-cookie]');
     if (!btn) return;
 
-    // saveConsent(btn.dataset.cookie);
     hideCookieBanner();
 });
 setTimeout(showCookieBanner, 500);
-
-// if (!getConsent()) {
-//     setTimeout(showCookieBanner, 500);
-// }
 
 // --- Модалка --- //
 const contactDialog = document.getElementById('contact-dialog');
