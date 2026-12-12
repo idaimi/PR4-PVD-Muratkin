@@ -193,24 +193,6 @@ accordeonBlocks.forEach((block, i) => {
     });
 });
 
-// --- Резерв высоты аккордеона --- //
-const accordeonWrap = document.querySelector('.accordeon-wrap');
-const noReserveMq = window.matchMedia('(max-width: 768px)');
-
-function reserveAccordeonHeight() {
-    accordeonWrap.style.minHeight = '';
-    if (noReserveMq.matches) return;
-    accordeonWrap.classList.add('measuring');
-    const fullHeight = accordeonWrap.offsetHeight;
-    accordeonWrap.classList.remove('measuring');
-    accordeonWrap.style.minHeight = `${fullHeight}px`;
-}
-
-reserveAccordeonHeight();
-document.fonts.ready.then(reserveAccordeonHeight);
-window.addEventListener('load', reserveAccordeonHeight);
-window.addEventListener('resize', reserveAccordeonHeight);
-
 // --- Табы --- //
 const tabsBg = document.getElementById('tabs-bg');
 const tabButtons = document.querySelectorAll('[data-tab]');
